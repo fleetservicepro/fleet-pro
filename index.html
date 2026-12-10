@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>БПС ТРАНСПОРТ & СЕРВИЗ</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f172a; }
+    iframe { display: block; border: 0; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <iframe id="app" allow="clipboard-write; fullscreen"></iframe>
   <script>
     var base = "https://script.google.com/macros/s/";
     var id = "AKfycbzAf7uQSIMEY6HhMeaOJ6PwLVGtIIY_Wz0yu7G87QXprcx01sgG522dp7BKtJf396E";
-    window.location.replace(base + id + "/exec");
+    document.getElementById("app").src = base + id + "/exec";
   </script>
-</head>
-<body style="background:#0f172a; color:#fff; font-family:sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0;">
-  <div>⏳ Зареждане на системата...</div>
 </body>
 </html>
