@@ -1,1 +1,33 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dieltransfer | Летищни и частни трансфери</title>
+  <style>
+    html, body, iframe {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="dtFrame" title="dieltransfer"></iframe>
+  <script>
+    const DEPLOY_ID = 'AKfycbzAf7uQSIMEY6HhMeaOJ6PwLVGtIIY_Wz0yu7G87QXprcx01sgG522dp7BKtJf396E';
+    document.getElementById('dtFrame').src = [
+      'https://script.',
+      'google.',
+      'com/macros/s/',
+      DEPLOY_ID,
+      '/exec?page=dieltransfer'
+    ].join('');
+  </script>
+</body>
+</html>
 
