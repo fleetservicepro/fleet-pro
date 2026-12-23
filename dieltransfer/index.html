@@ -25,14 +25,29 @@
   <iframe id="dtFrame" title="dieltransfer"></iframe>
   <script>
     const DEPLOY_ID = 'AKfycbwMA0LxOQeWVu62Pfp6DsrMUdiItVPYsq-3isHT7LoSUQRyFRpe0JTK62rvgt4NW58';
-    document.getElementById('dtFrame').src = [
+    const baseExec = [
       'https://script.',
       'google.',
       'com/macros/s/',
       DEPLOY_ID,
-      '/exec?page=dieltransfer'
+      '/exec'
     ].join('');
+    const sp = new URLSearchParams(window.location.search || '');
+    const payOrd = sp.get('pay_order');
+    const paySig = sp.get('sig');
+    const payState = sp.get('pay');
+    const ordRef = sp.get('order');
+    const lang = sp.get('lang');
+
+    let target = baseExec + '?page=dieltransfer' + (lang ? '&lang=' + encodeURIComponent(lang) : '');
+    if (payOrd && paySig) {
+      target = baseExec + '?page=mypos_pay&order=' + encodeURIComponent(payOrd) + '&sig=' + encodeURIComponent(paySig);
+    } else if (payState) {
+      target += '&pay=' + encodeURIComponent(payState) + (ordRef ? '&order=' + encodeURIComponent(ordRef) : '');
+    }
+    document.getElementById('dtFrame').src = target;
   </script>
+
 </body>
 </html>
 
