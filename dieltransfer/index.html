@@ -41,11 +41,14 @@
 
     let target = baseExec + '?page=dieltransfer' + (lang ? '&lang=' + encodeURIComponent(lang) : '');
     if (payOrd && paySig) {
-      target = baseExec + '?page=mypos_pay&order=' + encodeURIComponent(payOrd) + '&sig=' + encodeURIComponent(paySig);
-    } else if (payState) {
-      target += '&pay=' + encodeURIComponent(payState) + (ordRef ? '&order=' + encodeURIComponent(ordRef) : '');
+      window.location.replace(baseExec + '?page=mypos_pay&order=' + encodeURIComponent(payOrd) + '&sig=' + encodeURIComponent(paySig));
+    } else {
+      if (payState) {
+        target += '&pay=' + encodeURIComponent(payState) + (ordRef ? '&order=' + encodeURIComponent(ordRef) : '');
+      }
+      document.getElementById('dtFrame').src = target;
     }
-    document.getElementById('dtFrame').src = target;
+
   </script>
 
 </body>
