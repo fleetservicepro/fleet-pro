@@ -39,17 +39,41 @@
     const ordRef = sp.get('order');
     const lang = sp.get('lang');
 
-    let target = baseExec + '?page=dieltransfer' + (lang ? '&lang=' + encodeURIComponent(lang) : '');
     if (payOrd && paySig) {
-      window.location.replace(baseExec + '?page=mypos_pay&order=' + encodeURIComponent(payOrd) + '&sig=' + encodeURIComponent(paySig));
+      document.getElementById('dtFrame').style.display = 'none';
+      document.body.innerHTML = '<div style="font-family:Arial,sans-serif;text-align:center;padding:60px 20px;color:#0f172a;"><h3>💳 Свързване със защитен терминал myPOS...</h3><p style="color:#64748b;">Моля, изчакайте секунда...</p></div>';
+      fetch(baseExec + '?page=mypos_params&order=' + encodeURIComponent(payOrd) + '&sig=' + encodeURIComponent(paySig))
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (!data || !data.ok) {
+            document.body.innerHTML = '<div style="font-family:Arial,sans-serif;text-align:center;padding:60px 20px;color:#b91c1c;"><h3>❌ ' + ((data && data.error) || 'Грешка при зареждане на плащането.') + '</h3></div>';
+            return;
+          }
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = data.actionUrl;
+          Object.keys(data.params).forEach(function(k) {
+            const inp = document.createElement('input');
+            inp.type = 'hidden';
+            inp.name = k;
+            inp.value = data.params[k];
+            form.appendChild(inp);
+          });
+          document.body.appendChild(form);
+          form.submit();
+        })
+        .catch(function() {
+          document.body.innerHTML = '<div style="font-family:Arial,sans-serif;text-align:center;padding:60px 20px;color:#b91c1c;"><h3>❌ Грешка при връзка със сървъра за плащане.</h3></div>';
+        });
     } else {
+      let target = baseExec + '?page=dieltransfer' + (lang ? '&lang=' + encodeURIComponent(lang) : '');
       if (payState) {
         target += '&pay=' + encodeURIComponent(payState) + (ordRef ? '&order=' + encodeURIComponent(ordRef) : '');
       }
       document.getElementById('dtFrame').src = target;
     }
-
   </script>
+
 
 </body>
 </html>
