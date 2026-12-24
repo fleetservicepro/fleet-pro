@@ -1,1 +1,48 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dieltransfer | Летищни и частни трансфери</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="dieltransfer">
+  <style>
+    html, body, iframe {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="dtFrame" title="dieltransfer"></iframe>
+  <script>
+    const DEPLOY_ID = 'AKfycbwMA0LxOQeWVu62Pfp6DsrMUdiItVPYsq-3isHT7LoSUQRyFRpe0JTK62rvgt4NW58';
+    const baseExec = [
+      'https://script.',
+      'google.',
+      'com/macros/s/',
+      DEPLOY_ID,
+      '/exec'
+    ].join('');
+    const sp = new URLSearchParams(window.location.search || '');
+    const payState = sp.get('pay');
+    const ordRef = sp.get('order');
+    const lang = sp.get('lang');
+
+    let target = baseExec + '?page=dieltransfer' + (lang ? '&lang=' + encodeURIComponent(lang) : '');
+    if (payState) {
+      target += '&pay=' + encodeURIComponent(payState) + (ordRef ? '&order=' + encodeURIComponent(ordRef) : '');
+    }
+    document.getElementById('dtFrame').src = target;
+  </script>
+</body>
+</html>
 
